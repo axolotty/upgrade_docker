@@ -165,7 +165,7 @@ $COMPOSE && while IFS='|' read -r -u3 id proj files envs; do
     IFS=, read -ra f <<<"$files"; for x in "${f[@]}"; do args+=(-f "$(host_path "$x")"); done
     IFS=, read -ra f <<<"$envs";  for x in "${f[@]}"; do args+=(--env-file "$(host_path "$x")"); done
     docker compose "${args[@]}" up -d --force-recreate || FAILED+=("orphelin:$proj")
-done 3< <(docker ps -a --filter status=exited --format '{{.ID}}|{{.Label "com.docker.compose.project"}}|{{.Label "com.docker.compose.project.config_files"}}|{{.Label "com.docker.compose.project.environment_file"}}')
+done 3< <(docker ps -a --format '{{.ID}}|{{.Label "com.docker.compose.project"}}|{{.Label "com.docker.compose.project.config_files"}}|{{.Label "com.docker.compose.project.environment_file"}}')
 
 # --- Standalone : pull + signalement. Pas de recréation : un `docker run` reconstruit
 # depuis l'inspect perd toujours un réglage. Mettez-les en Compose pour l'automatiser.
